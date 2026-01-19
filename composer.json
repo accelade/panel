@@ -1,0 +1,77 @@
+{
+    "name": "accelade/panel",
+    "description": "Admin panel framework with dynamic theming for Accelade",
+    "keywords": [
+        "accelade",
+        "laravel",
+        "panel",
+        "admin",
+        "dashboard",
+        "theming"
+    ],
+    "homepage": "https://github.com/accelade/panel",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Fady Mondy",
+            "email": "info@3x1.io"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0",
+        "accelade/accelade": "^1.0",
+        "accelade/schemas": "^1.0",
+        "accelade/forms": "^1.0",
+        "accelade/tables": "^1.0",
+        "accelade/infolists": "^1.0",
+        "accelade/actions": "^1.0",
+        "accelade/widgets": "^1.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Accelade\\Panel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Accelade\\Panel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest --no-coverage",
+        "test:coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint",
+        "format:test": "vendor/bin/pint --test",
+        "mago": "../../mago lint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Accelade\\Panel\\PanelServiceProvider"
+            ],
+            "aliases": {
+                "Panel": "Accelade\\Panel\\Facades\\Panel"
+            }
+        },
+        "accelade": {
+            "plugin": true,
+            "category": "admin"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

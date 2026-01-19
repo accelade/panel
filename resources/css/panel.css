@@ -1,0 +1,253 @@
+/**
+ * Accelade Panel - Core Styles
+ *
+ * This stylesheet provides the base styles for the panel package.
+ * It's designed to work with Tailwind CSS v4.
+ */
+
+@import "tailwindcss";
+
+/* Panel CSS Variables */
+@theme {
+    /* Colors - Can be overridden by themes */
+    --color-panel-primary: var(--panel-primary, #3b82f6);
+    --color-panel-secondary: var(--panel-secondary, #64748b);
+    --color-panel-success: var(--panel-success, #22c55e);
+    --color-panel-warning: var(--panel-warning, #f59e0b);
+    --color-panel-danger: var(--panel-danger, #ef4444);
+    --color-panel-info: var(--panel-info, #06b6d4);
+
+    /* Layout */
+    --panel-sidebar-width: 16rem;
+    --panel-sidebar-collapsed-width: 4rem;
+    --panel-header-height: 4rem;
+    --panel-radius: 0.5rem;
+}
+
+/* Base Layout */
+.panel-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.panel-sidebar {
+    width: var(--panel-sidebar-width);
+    transition: width 0.2s ease-in-out;
+}
+
+.panel-sidebar.collapsed {
+    width: var(--panel-sidebar-collapsed-width);
+}
+
+/* Header */
+.panel-header {
+    height: var(--panel-header-height);
+}
+
+/* Main Content */
+.panel-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Navigation Item Styles */
+.panel-nav-item {
+    border-radius: var(--panel-radius);
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.panel-nav-item:hover {
+    background-color: rgb(243 244 246 / 1); /* gray-100 */
+}
+
+.dark .panel-nav-item:hover {
+    background-color: rgb(55 65 81 / 0.5); /* gray-700/50 */
+}
+
+.panel-nav-item.active {
+    background-color: rgb(243 244 246 / 1); /* gray-100 */
+    color: rgb(17 24 39 / 1); /* gray-900 */
+}
+
+.dark .panel-nav-item.active {
+    background-color: rgb(55 65 81 / 1); /* gray-700 */
+    color: rgb(255 255 255 / 1); /* white */
+}
+
+/* Card Styles */
+.panel-card {
+    background-color: white;
+    border-radius: var(--panel-radius);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    border: 1px solid rgb(229 231 235 / 1); /* gray-200 */
+}
+
+.dark .panel-card {
+    background-color: rgb(31 41 55 / 1); /* gray-800 */
+    border-color: rgb(55 65 81 / 1); /* gray-700 */
+}
+
+/* Button Base */
+.panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    border-radius: var(--panel-radius);
+    transition: all 0.15s ease-in-out;
+}
+
+.panel-btn:focus {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+}
+
+.panel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Button Variants */
+.panel-btn-primary {
+    background-color: var(--color-panel-primary);
+    color: white;
+}
+
+.panel-btn-primary:hover:not(:disabled) {
+    filter: brightness(0.9);
+}
+
+.panel-btn-secondary {
+    background-color: rgb(243 244 246 / 1); /* gray-100 */
+    color: rgb(55 65 81 / 1); /* gray-700 */
+}
+
+.dark .panel-btn-secondary {
+    background-color: rgb(55 65 81 / 1); /* gray-700 */
+    color: rgb(209 213 219 / 1); /* gray-300 */
+}
+
+.panel-btn-danger {
+    background-color: var(--color-panel-danger);
+    color: white;
+}
+
+/* Badge Styles */
+.panel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 9999px;
+}
+
+/* Avatar Styles */
+.panel-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: rgb(229 231 235 / 1); /* gray-200 */
+}
+
+.dark .panel-avatar {
+    background-color: rgb(55 65 81 / 1); /* gray-700 */
+}
+
+.panel-avatar.rounded {
+    border-radius: 9999px;
+}
+
+/* Dropdown Styles */
+.panel-dropdown {
+    position: absolute;
+    z-index: 50;
+    background-color: white;
+    border-radius: var(--panel-radius);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    border: 1px solid rgb(229 231 235 / 1); /* gray-200 */
+}
+
+.dark .panel-dropdown {
+    background-color: rgb(31 41 55 / 1); /* gray-800 */
+    border-color: rgb(55 65 81 / 1); /* gray-700 */
+}
+
+/* Mobile Sidebar Overlay */
+.panel-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: rgb(17 24 39 / 0.5); /* gray-900/50 */
+}
+
+/* Animations */
+@keyframes panel-slide-in {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes panel-slide-out {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes panel-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes panel-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.panel-animate-slide-in {
+    animation: panel-slide-in 0.2s ease-out;
+}
+
+.panel-animate-slide-out {
+    animation: panel-slide-out 0.2s ease-in;
+}
+
+.panel-animate-fade-in {
+    animation: panel-fade-in 0.15s ease-out;
+}
+
+.panel-animate-fade-out {
+    animation: panel-fade-out 0.15s ease-in;
+}
+
+/* Theme Overrides - Rake Theme */
+.theme-rake {
+    --panel-radius: 0.5rem;
+    --panel-sidebar-width: 16rem;
+}
+
+/* Theme Overrides - Filament Theme */
+.theme-filament {
+    --panel-radius: 0.75rem;
+    --panel-sidebar-width: 17rem;
+    --color-panel-primary: #f59e0b;
+}

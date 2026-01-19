@@ -1,0 +1,53 @@
+{
+    "name": "@accelade/panel",
+    "version": "0.0.1",
+    "description": "Admin panel framework with dynamic theming for Accelade",
+    "type": "module",
+    "main": "./dist/panel.umd.js",
+    "module": "./dist/panel.esm.js",
+    "types": "./dist/types/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "import": "./dist/panel.esm.js",
+            "require": "./dist/panel.umd.js"
+        },
+        "./css": "./dist/panel.css"
+    },
+    "files": [
+        "dist",
+        "resources/css"
+    ],
+    "scripts": {
+        "dev": "vite build --watch",
+        "build": "vite build",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "typescript": "^5.7.0",
+        "vite": "^6.0.0",
+        "vite-plugin-dts": "^4.0.0"
+    },
+    "peerDependencies": {
+        "alpinejs": "^3.0.0"
+    },
+    "keywords": [
+        "accelade",
+        "laravel",
+        "panel",
+        "admin",
+        "dashboard",
+        "blade"
+    ],
+    "author": "Fady Mondy <info@3x1.io>",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/accelade/panel.git"
+    },
+    "bugs": {
+        "url": "https://github.com/accelade/panel/issues"
+    },
+    "homepage": "https://github.com/accelade/panel#readme"
+}
