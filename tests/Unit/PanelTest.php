@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Accelade\Panel\Navigation\NavigationGroup;
-use Accelade\Panel\Navigation\NavigationItem;
+use Accelade\Navigation\NavigationGroup;
+use Accelade\Navigation\NavigationItem;
 use Accelade\Panel\Panel;
 use Accelade\Panel\Themes\RakeTheme;
 

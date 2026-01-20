@@ -1,57 +1,52 @@
 # Navigation
 
-Build powerful navigation menus using the fluent navigation builder API.
+Panel uses the `accelade/navigation` package for building navigation menus. All navigation classes come from this package.
 
 ## Basic Navigation
 
 ### Single Items
 
 ```php
-use Accelade\Panel\Navigation\NavigationItem;
+use Accelade\Navigation\NavigationItem;
 
 Panel::make('admin')
     ->navigation([
         NavigationItem::make('Dashboard')
-            ->icon('home')
+            ->icon('heroicon-o-home')
             ->route('admin.dashboard'),
 
         NavigationItem::make('Users')
-            ->icon('users')
-            ->route('admin.users.index')
+            ->icon('heroicon-o-users')
+            ->url('/admin/users')
             ->badge('5', 'danger'),
     ]);
 ```
 
 ### Navigation Groups
 
-Group related items together:
-
 ```php
-use Accelade\Panel\Navigation\NavigationGroup;
-use Accelade\Panel\Navigation\NavigationItem;
+use Accelade\Navigation\NavigationGroup;
+use Accelade\Navigation\NavigationItem;
 
 Panel::make('admin')
     ->navigation([
         NavigationItem::make('Dashboard')
-            ->icon('home')
+            ->icon('heroicon-o-home')
             ->route('admin.dashboard'),
 
         NavigationGroup::make('Content')
-            ->icon('document-text')
+            ->icon('heroicon-o-document-text')
             ->items([
                 NavigationItem::make('Posts')
-                    ->icon('newspaper')
+                    ->icon('heroicon-o-newspaper')
                     ->route('admin.posts.index'),
                 NavigationItem::make('Pages')
-                    ->icon('document')
+                    ->icon('heroicon-o-document')
                     ->route('admin.pages.index'),
-                NavigationItem::make('Media')
-                    ->icon('photo')
-                    ->route('admin.media.index'),
             ]),
 
         NavigationGroup::make('Settings')
-            ->icon('cog')
+            ->icon('heroicon-o-cog-6-tooth')
             ->collapsed()
             ->items([
                 NavigationItem::make('General')
@@ -64,33 +59,25 @@ Panel::make('admin')
 
 ## Builder Pattern
 
-Use the closure-based builder for cleaner code:
+Use the fluent builder API:
 
 ```php
+use Accelade\Navigation\NavigationBuilder;
+
 Panel::make('admin')
-    ->navigation(fn ($nav) => $nav
-        ->item('Dashboard')
-            ->icon('home')
-            ->route('admin.dashboard')
-            ->register()
-
-        ->group('Content')
-            ->icon('document-text')
-            ->items([
-                NavigationItem::make('Posts')->icon('newspaper')->route('admin.posts.index'),
-                NavigationItem::make('Pages')->icon('document')->route('admin.pages.index'),
-            ])
-            ->register()
-
-        ->group('Settings')
-            ->icon('cog')
-            ->collapsed()
-            ->items([
-                NavigationItem::make('General')->route('admin.settings.general'),
-                NavigationItem::make('Users')->route('admin.settings.users'),
-            ])
-            ->register()
-    );
+    ->navigation(function (NavigationBuilder $nav) {
+        return $nav
+            ->item('Dashboard')
+                ->icon('heroicon-o-home')
+                ->route('admin.dashboard')
+            ->group('Content')
+                ->icon('heroicon-o-document-text')
+                ->items([
+                    NavigationItem::make('Posts')->icon('heroicon-o-newspaper'),
+                    NavigationItem::make('Pages')->icon('heroicon-o-document'),
+                ])
+            ->getItems();
+    });
 ```
 
 ## Navigation Item Options
@@ -100,7 +87,7 @@ Panel::make('admin')
 ```php
 NavigationItem::make('Dashboard')
     ->icon('heroicon-o-home')           // Outline icon
-    ->activeIcon('heroicon-s-home');    // Solid icon when active
+    ->activeIcon('heroicon-s-home');    // Solid when active
 ```
 
 ### URLs vs Routes
@@ -108,11 +95,12 @@ NavigationItem::make('Dashboard')
 ```php
 // Using named routes
 NavigationItem::make('Dashboard')
-    ->route('admin.dashboard', ['tenant' => $tenant]);
+    ->route('admin.dashboard');
 
 // Using direct URLs
 NavigationItem::make('Documentation')
-    ->url('https://docs.example.com', shouldOpenInNewTab: true);
+    ->url('https://docs.example.com')
+    ->openInNewTab();
 ```
 
 ### Badges
@@ -121,8 +109,10 @@ NavigationItem::make('Documentation')
 NavigationItem::make('Orders')
     ->badge('12')                       // Default color
     ->badge('New', 'success')           // With color
-    ->badge(fn () => Order::pending()->count(), 'warning');  // Dynamic
+    ->badge(fn () => Order::count());   // Dynamic
 ```
+
+Badge colors: `primary`, `success`, `warning`, `danger`, `info`, `gray`
 
 ### Visibility
 
@@ -131,15 +121,7 @@ NavigationItem::make('Admin Panel')
     ->visible(fn () => auth()->user()?->isAdmin());
 
 NavigationItem::make('Debug')
-    ->visible(app()->isLocal());
-```
-
-### Active State
-
-```php
-NavigationItem::make('Posts')
-    ->route('admin.posts.index')
-    ->isActiveWhen(fn () => request()->routeIs('admin.posts.*'));
+    ->hidden(! app()->isLocal());
 ```
 
 ### Sorting
@@ -169,29 +151,41 @@ NavigationGroup::make('Admin')
     ->items([...]);
 ```
 
-## Top Navigation
-
-Enable top navigation instead of sidebar:
-
-```php
-Panel::make('admin')
-    ->topNavigation()
-    ->navigation([...]);
-```
-
 ## User Menu
 
-Add items to the user dropdown menu:
+Add items to the user dropdown:
 
 ```php
 Panel::make('admin')
     ->userMenuItems(fn ($user) => [
         NavigationItem::make('Profile')
-            ->icon('user')
+            ->icon('heroicon-o-user')
             ->route('admin.profile'),
 
         NavigationItem::make('Settings')
-            ->icon('cog')
+            ->icon('heroicon-o-cog-6-tooth')
             ->route('admin.settings'),
     ]);
 ```
+
+## Panel Components
+
+Panel provides themed navigation components:
+
+```blade
+{{-- Panel-styled nav item --}}
+<x-panel::nav-item
+    label="Dashboard"
+    href="/admin"
+    icon="heroicon-o-home"
+    :badge="5"
+/>
+
+{{-- Panel-styled nav group --}}
+<x-panel::nav-group label="Settings" icon="heroicon-o-cog-6-tooth">
+    <x-panel::nav-item label="General" href="/admin/settings" />
+    <x-panel::nav-item label="Users" href="/admin/users" />
+</x-panel::nav-group>
+```
+
+These extend the base navigation components with panel-specific styling.

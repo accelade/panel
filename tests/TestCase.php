@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Accelade\Panel\Tests;
 
+use Accelade\Navigation\NavigationServiceProvider;
+use Accelade\Pages\PagesServiceProvider;
 use Accelade\Panel\PanelServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
@@ -20,6 +22,8 @@ abstract class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
+            NavigationServiceProvider::class,
+            PagesServiceProvider::class,
             PanelServiceProvider::class,
         ];
     }

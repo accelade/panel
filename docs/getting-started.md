@@ -4,12 +4,12 @@ The Accelade Panel package provides a complete admin panel framework with dynami
 
 ## Features
 
-- **Dynamic Theming**: Switch between themes (Base, Rake UI, Filament v4) without changing code
-- **Navigation Builder**: Fluent API for building sidebars and menus
+- **Dynamic Theming**: Switch between themes (Base, Rake UI, Filament v4)
+- **Navigation Integration**: Uses `accelade/navigation` for menus and sidebars
+- **Pages Integration**: Uses `accelade/pages` for layout and page components
 - **SPA Navigation**: Accelade-powered smooth page transitions
 - **Resource Management**: CRUD operations with minimal configuration
 - **Widget System**: Customizable dashboard widgets
-- **Authentication**: Built-in auth middleware with guard support
 
 ## Installation
 
@@ -27,9 +27,17 @@ php artisan vendor:publish --tag="panel-config"
 
 ### Creating a Panel
 
-Create a panel provider in your application:
+Use the artisan command:
+
+```bash
+php artisan accelade:panel admin
+```
+
+Or create a panel provider manually:
 
 ```php
+use Accelade\Navigation\NavigationGroup;
+use Accelade\Navigation\NavigationItem;
 use Accelade\Panel\Panel;
 use Accelade\Panel\Facades\Panel as PanelManager;
 use Accelade\Panel\Themes\RakeTheme;
@@ -43,31 +51,28 @@ class AdminPanelProvider extends ServiceProvider
                 ->path('admin')
                 ->brandName('My App')
                 ->theme(new RakeTheme())
-                ->navigation(fn ($nav) => $nav
-                    ->item('Dashboard')
-                        ->icon('home')
-                        ->route('admin.dashboard')
-                        ->register()
-                    ->group('Content')
-                        ->icon('document')
+                ->navigation([
+                    NavigationItem::make('Dashboard')
+                        ->icon('heroicon-o-home')
+                        ->route('admin.dashboard'),
+
+                    NavigationGroup::make('Content')
+                        ->icon('heroicon-o-document-text')
                         ->items([
                             NavigationItem::make('Posts')
-                                ->icon('newspaper')
+                                ->icon('heroicon-o-newspaper')
                                 ->route('admin.posts.index'),
                             NavigationItem::make('Pages')
-                                ->icon('document-text')
+                                ->icon('heroicon-o-document')
                                 ->route('admin.pages.index'),
-                        ])
-                        ->register()
-                )
+                        ]),
+                ])
         );
     }
 }
 ```
 
 ### Using Themes
-
-Switch between built-in themes:
 
 ```php
 use Accelade\Panel\Themes\RakeTheme;
@@ -86,8 +91,6 @@ Panel::make('admin')->theme(new BaseTheme());
 
 ### Custom Colors
 
-Override theme colors:
-
 ```php
 Panel::make('admin')
     ->theme(new RakeTheme())
@@ -98,20 +101,47 @@ Panel::make('admin')
     ]);
 ```
 
-## Configuration
+## Layouts & Accelade Integration
 
-The panel configuration file (`config/panel.php`) includes:
+Panel layouts automatically include Accelade framework directives for SPA-like navigation:
 
-- Default theme selection
-- Authentication settings
-- SPA mode toggle
-- Global search configuration
-- Notification settings
-- Layout preferences
+```blade
+{{-- Panel layouts include these automatically --}}
+@acceladeStyles   {{-- In <head> --}}
+@acceladeScripts  {{-- Before </body> --}}
+```
+
+### Available Layouts
+
+| Layout | Use Case |
+|--------|----------|
+| `panel::components.layouts.app` | Full panel with sidebar and header |
+| `panel::components.layouts.simple` | Centered card (login, register) |
+| `panel::components.layouts.empty` | Minimal layout (no chrome) |
+
+### Accessing the Panel
+
+The main panel page is served at the panel path directly:
+- `/admin` - Opens the dashboard (not `/admin/dashboard`)
+- Route name: `{panel-id}.dashboard`
+
+## Package Integration
+
+Panel integrates with these Accelade packages:
+
+| Package | Purpose |
+|---------|---------|
+| `accelade/navigation` | Navigation components and builder |
+| `accelade/pages` | Page layouts and components |
+| `accelade/schemas` | Form and infolist schemas |
+| `accelade/forms` | Form components |
+| `accelade/tables` | Table components |
+| `accelade/actions` | Action buttons and modals |
+| `accelade/widgets` | Dashboard widgets |
 
 ## Next Steps
 
-- [Themes](themes.md) - Learn about customizing themes
+- [Themes](themes.md) - Customizing themes
 - [Navigation](navigation.md) - Building navigation menus
-- [Resources](resources.md) - Creating CRUD resources
 - [Pages](pages.md) - Custom page components
+- [Resources](resources.md) - Creating CRUD resources

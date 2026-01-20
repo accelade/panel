@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Accelade\Panel;
 
+use Accelade\Navigation\NavigationBuilder;
+use Accelade\Navigation\NavigationGroup;
+use Accelade\Navigation\NavigationItem;
 use Accelade\Panel\Contracts\ThemeInterface;
-use Accelade\Panel\Navigation\NavigationBuilder;
-use Accelade\Panel\Navigation\NavigationGroup;
-use Accelade\Panel\Navigation\NavigationItem;
 use Accelade\Panel\Themes\BaseTheme;
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -35,6 +35,10 @@ class Panel
 
     protected ThemeInterface $theme;
 
+    protected ?string $themeId = null;
+
+    protected bool $themeResolved = true;
+
     protected ?string $authGuard = null;
 
     protected ?string $loginRoute = null;
@@ -55,8 +59,8 @@ class Panel
     /** @var array<class-string> */
     protected array $widgets = [];
 
-    /** @var array<class-string> */
-    protected array $middleware = [];
+    /** @var array<string> */
+    protected array $middleware = ['web'];
 
     protected bool $spa = true;
 
@@ -155,16 +159,49 @@ class Panel
         return $this->favicon;
     }
 
-    public function theme(ThemeInterface $theme): static
+    /**
+     * Set the theme by instance or ID.
+     *
+     * @param  ThemeInterface|string  $theme  Theme instance or theme ID from ThemeManager
+     */
+    public function theme(ThemeInterface|string $theme): static
     {
-        $this->theme = $theme;
+        if (is_string($theme)) {
+            // Defer resolution to allow lazy loading from ThemeManager
+            $this->themeId = $theme;
+            $this->themeResolved = false;
+        } else {
+            $this->theme = $theme;
+            $this->themeResolved = true;
+        }
 
         return $this;
     }
 
+    /**
+     * Get the current theme, resolving from ThemeManager if needed.
+     */
     public function getTheme(): ThemeInterface
     {
+        if (! $this->themeResolved && isset($this->themeId)) {
+            $this->resolveTheme();
+        }
+
         return $this->theme;
+    }
+
+    /**
+     * Resolve the theme from ThemeManager by ID.
+     */
+    protected function resolveTheme(): void
+    {
+        if (app()->bound('accelade.themes')) {
+            $manager = app('accelade.themes');
+            if ($manager->has($this->themeId)) {
+                $this->theme = $manager->get($this->themeId);
+            }
+        }
+        $this->themeResolved = true;
     }
 
     public function authGuard(?string $guard): static
@@ -282,7 +319,7 @@ class Panel
     }
 
     /**
-     * @param  array<class-string>  $middleware
+     * @param  array<string>  $middleware
      */
     public function middleware(array $middleware): static
     {
@@ -292,7 +329,7 @@ class Panel
     }
 
     /**
-     * @return array<class-string>
+     * @return array<string>
      */
     public function getMiddleware(): array
     {

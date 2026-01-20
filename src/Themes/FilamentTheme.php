@@ -7,7 +7,7 @@ namespace Accelade\Panel\Themes;
 use Accelade\Panel\Contracts\ThemeInterface;
 
 /**
- * Filament v4 Theme - Inspired by Filament's design system.
+ * Filament v4 Theme - Matches the official FilamentPHP v4 design system.
  */
 class FilamentTheme implements ThemeInterface
 {
@@ -27,12 +27,13 @@ class FilamentTheme implements ThemeInterface
     public function getThemeConfig(): array
     {
         return [
-            'radius' => '0.75rem',
-            'sidebar-width' => '17rem',
-            'sidebar-collapsed-width' => '4.5rem',
+            'radius' => '0.5rem',
+            'sidebar-width' => '16rem',
+            'sidebar-collapsed-width' => '4rem',
+            'sidebar-mobile-width' => '18rem',
             'header-height' => '4rem',
             'card-shadow' => 'sm',
-            'border-style' => 'soft',
+            'border-style' => 'subtle',
         ];
     }
 
@@ -74,17 +75,33 @@ class FilamentTheme implements ThemeInterface
     }
 
     /**
-     * @return array<string, string>
+     * Filament v4 uses a purple/indigo primary color.
+     *
+     * @return array<string, mixed>
      */
     public function getColors(): array
     {
         return [
+            // Primary: Filament's signature amber/orange (configurable)
             'primary' => '#f59e0b',
+            'primary-50' => '#fffbeb',
+            'primary-100' => '#fef3c7',
+            'primary-200' => '#fde68a',
+            'primary-300' => '#fcd34d',
+            'primary-400' => '#fbbf24',
+            'primary-500' => '#f59e0b',
+            'primary-600' => '#d97706',
+            'primary-700' => '#b45309',
+            'primary-800' => '#92400e',
+            'primary-900' => '#78350f',
+            'primary-950' => '#451a03',
+            // Secondary/Gray scale
             'secondary' => '#64748b',
             'success' => '#10b981',
             'warning' => '#f59e0b',
             'danger' => '#ef4444',
             'info' => '#3b82f6',
+            // Gray scale matching Filament
             'gray' => [
                 '50' => '#f9fafb',
                 '100' => '#f3f4f6',

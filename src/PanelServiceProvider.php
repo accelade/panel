@@ -46,6 +46,11 @@ class PanelServiceProvider extends ServiceProvider
         });
 
         if ($this->app->runningInConsole()) {
+            // Register commands
+            $this->commands([
+                Commands\MakePanelCommand::class,
+            ]);
+
             // Publish config
             $this->publishes([
                 __DIR__.'/../config/panel.php' => config_path('panel.php'),
@@ -66,9 +71,6 @@ class PanelServiceProvider extends ServiceProvider
         // Register middleware aliases
         $this->app['router']->aliasMiddleware('panel', SetCurrentPanel::class);
         $this->app['router']->aliasMiddleware('panel.auth', Authenticate::class);
-
-        // Register Blade components
-        $this->registerBladeComponents();
 
         // Register Blade directives
         $this->registerBladeDirectives();
@@ -133,19 +135,26 @@ class PanelServiceProvider extends ServiceProvider
             ->register();
     }
 
-    protected function registerBladeComponents(): void
-    {
-        Blade::componentNamespace('Accelade\\Panel\\Components', 'panel');
-    }
-
     protected function registerBladeDirectives(): void
     {
         Blade::directive('panelStyles', function () {
-            return "<?php echo app('accelade.panel')->getCurrent()?->getTheme()->getStylesheet() ?? ''; ?>";
+            return "<?php
+                \$__panel = app('accelade.panel')->getCurrent();
+                \$__theme = \$__panel?->getTheme();
+                if (\$__theme && method_exists(\$__theme, 'getStylesheet')) {
+                    echo \$__theme->getStylesheet();
+                }
+            ?>";
         });
 
         Blade::directive('panelScripts', function () {
-            return "<?php echo app('accelade.panel')->getCurrent()?->getTheme()->getScripts() ?? ''; ?>";
+            return "<?php
+                \$__panel = app('accelade.panel')->getCurrent();
+                \$__theme = \$__panel?->getTheme();
+                if (\$__theme && method_exists(\$__theme, 'getScripts')) {
+                    echo \$__theme->getScripts();
+                }
+            ?>";
         });
 
         Blade::directive('panelColors', function () {

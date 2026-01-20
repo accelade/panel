@@ -17,17 +17,30 @@
             "email": "info@3x1.io"
         }
     ],
+    "repositories": [
+        {"type": "path", "url": "../accelade"},
+        {"type": "path", "url": "../schemas"},
+        {"type": "path", "url": "../forms"},
+        {"type": "path", "url": "../tables"},
+        {"type": "path", "url": "../infolists"},
+        {"type": "path", "url": "../actions"},
+        {"type": "path", "url": "../widgets"},
+        {"type": "path", "url": "../navigation"},
+        {"type": "path", "url": "../pages"}
+    ],
     "require": {
         "php": "^8.2",
         "illuminate/contracts": "^11.0|^12.0",
         "illuminate/support": "^11.0|^12.0",
-        "accelade/accelade": "^1.0",
-        "accelade/schemas": "^1.0",
-        "accelade/forms": "^1.0",
-        "accelade/tables": "^1.0",
-        "accelade/infolists": "^1.0",
-        "accelade/actions": "^1.0",
-        "accelade/widgets": "^1.0"
+        "accelade/accelade": "@dev",
+        "accelade/schemas": "@dev",
+        "accelade/forms": "@dev",
+        "accelade/tables": "@dev",
+        "accelade/infolists": "@dev",
+        "accelade/actions": "@dev",
+        "accelade/widgets": "@dev",
+        "accelade/navigation": "@dev",
+        "accelade/pages": "@dev"
     },
     "require-dev": {
         "laravel/pint": "^1.0",

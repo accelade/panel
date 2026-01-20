@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Accelade\Panel\Navigation\NavigationGroup;
-use Accelade\Panel\Navigation\NavigationItem;
+use Accelade\Navigation\NavigationGroup;
+use Accelade\Navigation\NavigationItem;
 
 it('can create a navigation item', function () {
     $item = NavigationItem::make('Dashboard');

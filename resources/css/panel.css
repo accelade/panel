@@ -2,26 +2,114 @@
  * Accelade Panel - Core Styles
  *
  * This stylesheet provides the base styles for the panel package.
- * It's designed to work with Tailwind CSS v4.
+ * It's designed to work with Tailwind CSS v4 and matches the Laravel Starter Kit design.
  */
 
 @import "tailwindcss";
 
-/* Panel CSS Variables */
+/* Panel CSS Variables - Laravel Starter Kit inspired */
 @theme {
-    /* Colors - Can be overridden by themes */
-    --color-panel-primary: var(--panel-primary, #3b82f6);
-    --color-panel-secondary: var(--panel-secondary, #64748b);
-    --color-panel-success: var(--panel-success, #22c55e);
-    --color-panel-warning: var(--panel-warning, #f59e0b);
-    --color-panel-danger: var(--panel-danger, #ef4444);
-    --color-panel-info: var(--panel-info, #06b6d4);
+    /* Base Colors */
+    --color-background: #f8fafc;
+    --color-foreground: #0f172a;
 
-    /* Layout */
+    /* Card */
+    --color-card: #ffffff;
+    --color-card-foreground: #0f172a;
+
+    /* Popover */
+    --color-popover: #ffffff;
+    --color-popover-foreground: #0f172a;
+
+    /* Primary - Neutral slate for modern look */
+    --color-primary: #0f172a;
+    --color-primary-foreground: #f8fafc;
+
+    /* Secondary */
+    --color-secondary: #f1f5f9;
+    --color-secondary-foreground: #0f172a;
+
+    /* Muted */
+    --color-muted: #f1f5f9;
+    --color-muted-foreground: #64748b;
+
+    /* Accent */
+    --color-accent: #f1f5f9;
+    --color-accent-foreground: #0f172a;
+
+    /* Destructive */
+    --color-destructive: #ef4444;
+    --color-destructive-foreground: #f8fafc;
+
+    /* Border & Input */
+    --color-border: #e2e8f0;
+    --color-input: #e2e8f0;
+    --color-ring: #0f172a;
+
+    /* Sidebar Colors - Laravel Starter Kit style */
+    --color-sidebar: #ffffff;
+    --color-sidebar-foreground: #0f172a;
+    --color-sidebar-border: #e2e8f0;
+    --color-sidebar-primary: #0f172a;
+    --color-sidebar-primary-foreground: #f8fafc;
+    --color-sidebar-accent: #f1f5f9;
+    --color-sidebar-accent-foreground: #0f172a;
+    --color-sidebar-ring: #0f172a;
+
+    /* Panel Status Colors */
+    --color-panel-primary: var(--color-primary);
+    --color-panel-secondary: var(--color-secondary);
+    --color-panel-success: #22c55e;
+    --color-panel-warning: #f59e0b;
+    --color-panel-danger: #ef4444;
+    --color-panel-info: #06b6d4;
+
+    /* Layout Dimensions */
     --panel-sidebar-width: 16rem;
-    --panel-sidebar-collapsed-width: 4rem;
+    --panel-sidebar-collapsed-width: 3.5rem;
     --panel-header-height: 4rem;
     --panel-radius: 0.5rem;
+}
+
+/* Dark Mode Colors */
+.dark {
+    --color-background: #020817;
+    --color-foreground: #f8fafc;
+
+    --color-card: #0f172a;
+    --color-card-foreground: #f8fafc;
+
+    --color-popover: #0f172a;
+    --color-popover-foreground: #f8fafc;
+
+    --color-primary: #f8fafc;
+    --color-primary-foreground: #0f172a;
+
+    --color-secondary: #1e293b;
+    --color-secondary-foreground: #f8fafc;
+
+    --color-muted: #1e293b;
+    --color-muted-foreground: #94a3b8;
+
+    --color-accent: #1e293b;
+    --color-accent-foreground: #f8fafc;
+
+    --color-destructive: #7f1d1d;
+    --color-destructive-foreground: #f8fafc;
+
+    --color-border: #1e293b;
+    --color-input: #1e293b;
+    --color-ring: #cbd5e1;
+
+    /* Sidebar Colors - Dark mode */
+    --color-sidebar: #0f172a;
+    --color-sidebar-foreground: #f8fafc;
+    --color-sidebar-border: #1e293b;
+    --color-sidebar-primary: #f8fafc;
+    --color-sidebar-primary-foreground: #0f172a;
+    --color-sidebar-accent: #1e293b;
+    --color-sidebar-accent-foreground: #f8fafc;
+    --color-sidebar-ring: #cbd5e1;
 }
 
 /* Base Layout */
@@ -58,34 +146,41 @@
 }
 
 .panel-nav-item:hover {
-    background-color: rgb(243 244 246 / 1); /* gray-100 */
-}
-
-.dark .panel-nav-item:hover {
-    background-color: rgb(55 65 81 / 0.5); /* gray-700/50 */
+    background-color: var(--color-accent);
 }
 
 .panel-nav-item.active {
-    background-color: rgb(243 244 246 / 1); /* gray-100 */
-    color: rgb(17 24 39 / 1); /* gray-900 */
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
 }
 
-.dark .panel-nav-item.active {
-    background-color: rgb(55 65 81 / 1); /* gray-700 */
-    color: rgb(255 255 255 / 1); /* white */
-}
-
-/* Card Styles */
+/* Card Styles - Laravel Starter Kit inspired */
 .panel-card {
-    background-color: white;
+    background-color: var(--color-card);
     border-radius: var(--panel-radius);
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    border: 1px solid rgb(229 231 235 / 1); /* gray-200 */
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border: 1px solid var(--color-border);
 }
 
-.dark .panel-card {
-    background-color: rgb(31 41 55 / 1); /* gray-800 */
-    border-color: rgb(55 65 81 / 1); /* gray-700 */
+/* Stats Card - Modern clean style */
+.panel-stats-card {
+    background-color: var(--color-card);
+    border-radius: var(--panel-radius);
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+}
+
+.panel-stats-card-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+}
+
+.panel-stats-card-value {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-foreground);
 }
 
 /* Button Base */
@@ -95,14 +190,15 @@
     justify-content: center;
     gap: 0.5rem;
     font-weight: 500;
+    font-size: 0.875rem;
     border-radius: var(--panel-radius);
     transition: all 0.15s ease-in-out;
+    padding: 0.5rem 1rem;
 }
 
-.panel-btn:focus {
+.panel-btn:focus-visible {
     outline: none;
-    ring: 2px;
-    ring-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-ring);
 }
 
 .panel-btn:disabled {
@@ -112,27 +208,45 @@
 
 /* Button Variants */
 .panel-btn-primary {
-    background-color: var(--color-panel-primary);
-    color: white;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
 }
 
 .panel-btn-primary:hover:not(:disabled) {
-    filter: brightness(0.9);
+    opacity: 0.9;
 }
 
 .panel-btn-secondary {
-    background-color: rgb(243 244 246 / 1); /* gray-100 */
-    color: rgb(55 65 81 / 1); /* gray-700 */
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
 }
 
-.dark .panel-btn-secondary {
-    background-color: rgb(55 65 81 / 1); /* gray-700 */
-    color: rgb(209 213 219 / 1); /* gray-300 */
+.panel-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-accent);
 }
 
-.panel-btn-danger {
-    background-color: var(--color-panel-danger);
-    color: white;
+.panel-btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-input);
+    color: var(--color-foreground);
+}
+
+.panel-btn-outline:hover:not(:disabled) {
+    background-color: var(--color-accent);
+}
+
+.panel-btn-ghost {
+    background-color: transparent;
+    color: var(--color-foreground);
+}
+
+.panel-btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-accent);
+}
+
+.panel-btn-destructive {
+    background-color: var(--color-destructive);
+    color: var(--color-destructive-foreground);
 }
 
 /* Badge Styles */
@@ -140,10 +254,50 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.125rem 0.5rem;
+    padding: 0.125rem 0.625rem;
     font-size: 0.75rem;
     font-weight: 500;
     border-radius: 9999px;
+}
+
+.panel-badge-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+}
+
+.panel-badge-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+}
+
+.panel-badge-success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.dark .panel-badge-success {
+    background-color: #166534;
+    color: #dcfce7;
+}
+
+.panel-badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.dark .panel-badge-warning {
+    background-color: #92400e;
+    color: #fef3c7;
+}
+
+.panel-badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.dark .panel-badge-danger {
+    background-color: #991b1b;
+    color: #fee2e2;
 }
 
 /* Avatar Styles */
@@ -152,11 +306,9 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background-color: rgb(229 231 235 / 1); /* gray-200 */
-}
-
-.dark .panel-avatar {
-    background-color: rgb(55 65 81 / 1); /* gray-700 */
+    background-color: var(--color-muted);
+    color: var(--color-muted-foreground);
+    border-radius: 0.5rem;
 }
 
 .panel-avatar.rounded {
@@ -167,15 +319,11 @@
 .panel-dropdown {
     position: absolute;
     z-index: 50;
-    background-color: white;
+    background-color: var(--color-popover);
+    color: var(--color-popover-foreground);
     border-radius: var(--panel-radius);
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    border: 1px solid rgb(229 231 235 / 1); /* gray-200 */
-}
-
-.dark .panel-dropdown {
-    background-color: rgb(31 41 55 / 1); /* gray-800 */
-    border-color: rgb(55 65 81 / 1); /* gray-700 */
+    border: 1px solid var(--color-border);
 }
 
 /* Mobile Sidebar Overlay */
@@ -183,7 +331,30 @@
     position: fixed;
     inset: 0;
     z-index: 40;
-    background-color: rgb(17 24 39 / 0.5); /* gray-900/50 */
+    background-color: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Input Styles */
+.panel-input {
+    display: flex;
+    width: 100%;
+    border-radius: var(--panel-radius);
+    border: 1px solid var(--color-input);
+    background-color: var(--color-background);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.panel-input:focus {
+    outline: none;
+    border-color: var(--color-ring);
+    box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-ring);
+}
+
+.panel-input::placeholder {
+    color: var(--color-muted-foreground);
 }
 
 /* Animations */
@@ -239,15 +410,32 @@
     animation: panel-fade-out 0.15s ease-in;
 }
 
-/* Theme Overrides - Rake Theme */
+/* Theme-specific Overrides - Rake Theme */
 .theme-rake {
     --panel-radius: 0.5rem;
     --panel-sidebar-width: 16rem;
 }
 
-/* Theme Overrides - Filament Theme */
+/* Theme-specific Overrides - Filament Theme */
 .theme-filament {
     --panel-radius: 0.75rem;
     --panel-sidebar-width: 17rem;
     --color-panel-primary: #f59e0b;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .panel-sidebar,
+    .panel-nav-item,
+    .panel-btn,
+    .panel-input {
+        transition: none !important;
+    }
+
+    .panel-animate-slide-in,
+    .panel-animate-slide-out,
+    .panel-animate-fade-in,
+    .panel-animate-fade-out {
+        animation: none !important;
+    }
 }

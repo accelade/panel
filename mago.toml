@@ -50,3 +50,6 @@ enabled = false
 
 [linter.rules.excessive-parameter-list]
 enabled = false
+
+[linter.rules.braced-string-interpolation]
+enabled = false

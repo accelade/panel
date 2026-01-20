@@ -78,25 +78,41 @@ class RakeTheme implements ThemeInterface
     public function getColors(): array
     {
         return [
-            'background' => '#ffffff',
+            // Base colors
+            'background' => '#f8fafc',
             'foreground' => '#0f172a',
             'card' => '#ffffff',
             'card-foreground' => '#0f172a',
             'popover' => '#ffffff',
             'popover-foreground' => '#0f172a',
+            // Primary - neutral slate for Laravel Starter Kit style
             'primary' => '#0f172a',
             'primary-foreground' => '#f8fafc',
+            // Secondary
             'secondary' => '#f1f5f9',
             'secondary-foreground' => '#0f172a',
+            // Muted
             'muted' => '#f1f5f9',
             'muted-foreground' => '#64748b',
+            // Accent - subtle gray for hover states
             'accent' => '#f1f5f9',
             'accent-foreground' => '#0f172a',
+            // Destructive
             'destructive' => '#ef4444',
             'destructive-foreground' => '#f8fafc',
+            // Borders
             'border' => '#e2e8f0',
             'input' => '#e2e8f0',
             'ring' => '#0f172a',
+            // Sidebar-specific colors (Laravel Starter Kit style)
+            'sidebar' => '#ffffff',
+            'sidebar-foreground' => '#0f172a',
+            'sidebar-border' => '#e2e8f0',
+            'sidebar-primary' => '#0f172a',
+            'sidebar-primary-foreground' => '#f8fafc',
+            'sidebar-accent' => '#f1f5f9',
+            'sidebar-accent-foreground' => '#0f172a',
+            'sidebar-ring' => '#0f172a',
         ];
     }
 
@@ -111,25 +127,41 @@ class RakeTheme implements ThemeInterface
     public function getDarkColors(): array
     {
         return [
-            'background' => '#0f172a',
+            // Base colors - dark mode
+            'background' => '#020817',
             'foreground' => '#f8fafc',
-            'card' => '#1e293b',
+            'card' => '#0f172a',
             'card-foreground' => '#f8fafc',
-            'popover' => '#1e293b',
+            'popover' => '#0f172a',
             'popover-foreground' => '#f8fafc',
+            // Primary
             'primary' => '#f8fafc',
             'primary-foreground' => '#0f172a',
+            // Secondary
             'secondary' => '#1e293b',
             'secondary-foreground' => '#f8fafc',
+            // Muted
             'muted' => '#1e293b',
             'muted-foreground' => '#94a3b8',
+            // Accent
             'accent' => '#1e293b',
             'accent-foreground' => '#f8fafc',
+            // Destructive
             'destructive' => '#7f1d1d',
             'destructive-foreground' => '#f8fafc',
+            // Borders
             'border' => '#1e293b',
             'input' => '#1e293b',
             'ring' => '#cbd5e1',
+            // Sidebar-specific colors - dark mode (Laravel Starter Kit style)
+            'sidebar' => '#0f172a',
+            'sidebar-foreground' => '#f8fafc',
+            'sidebar-border' => '#1e293b',
+            'sidebar-primary' => '#f8fafc',
+            'sidebar-primary-foreground' => '#0f172a',
+            'sidebar-accent' => '#1e293b',
+            'sidebar-accent-foreground' => '#f8fafc',
+            'sidebar-ring' => '#cbd5e1',
         ];
     }
 }

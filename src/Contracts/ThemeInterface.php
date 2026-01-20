@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace Accelade\Panel\Contracts;
 
+/**
+ * Panel theme interface.
+ *
+ * When the themes package (accelade/themes) is installed, themes can implement
+ * both this interface and Accelade\Themes\Contracts\ThemeInterface for full
+ * compatibility with the themes ecosystem.
+ */
 interface ThemeInterface
 {
     /**
@@ -53,7 +60,7 @@ interface ThemeInterface
     /**
      * Get the theme's color palette.
      *
-     * @return array<string, string>
+     * @return array<string, mixed>
      */
     public function getColors(): array;
 
@@ -61,4 +68,11 @@ interface ThemeInterface
      * Check if dark mode is supported.
      */
     public function supportsDarkMode(): bool;
+
+    /**
+     * Get the theme's dark mode color palette.
+     *
+     * @return array<string, string>
+     */
+    public function getDarkColors(): array;
 }
