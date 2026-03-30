@@ -24,8 +24,8 @@
         "typecheck": "tsc --noEmit"
     },
     "devDependencies": {
-        "@types/node": "^22.0.0",
-        "typescript": "^5.7.0",
+        "@types/node": "^25.5.0",
+        "typescript": "^6.0.2",
         "vite": "^6.0.0",
         "vite-plugin-dts": "^4.0.0"
     },
